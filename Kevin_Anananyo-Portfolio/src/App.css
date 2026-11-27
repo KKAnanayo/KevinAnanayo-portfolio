@@ -1122,6 +1122,91 @@
   justify-content: space-between;
 }
 
+/* ─── Freelance Panoramic Bento Card (Triple J Mini Mart) ─── */
+.bento-card-freelance {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: stretch;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.freelance-mockup-area {
+  padding: var(--space-2);
+  background-color: var(--surface-base);
+  border-right: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.freelance-viewport {
+  background: radial-gradient(circle at 50% 50%, #151D2F 0%, #0A0F1D 100%);
+  min-height: 290px;
+}
+
+.freelance-media {
+  max-width: 190px;
+  max-height: 190px;
+  object-fit: contain;
+  transition: transform 0.4s var(--ease-system);
+  filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.7));
+}
+
+.bento-card-freelance:hover .freelance-media {
+  transform: scale(1.06);
+}
+
+.bento-card-freelance:hover .browser-mockup-frame {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 40px rgba(0, 0, 0, 0.65);
+}
+
+.bento-card-freelance:hover .badge-top-right {
+  transform: translateY(-2px) translateX(2px);
+}
+.bento-card-freelance:hover .badge-bottom-left {
+  transform: translateY(2px) translateX(-2px);
+}
+.bento-card-freelance:hover .badge-bottom-right {
+  transform: translateY(2px) translateX(2px);
+}
+
+.freelance-card-content {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  flex-grow: 1;
+}
+
+.freelance-client-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: var(--radius-full);
+  width: fit-content;
+  margin-bottom: 2px;
+}
+
+.freelance-client-badge .mono-label {
+  color: #34D399;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.tag-freelance {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  color: #34D399 !important;
+}
+
 /* System Tags & Metadata */
 .system-tag-accent {
   display: inline-block;
@@ -1606,6 +1691,16 @@
     grid-row: span 1;
   }
 
+  .bento-card-freelance {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+
+  .freelance-mockup-area {
+    border-right: none;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
   .about-split-grid {
     grid-template-columns: 1fr;
   }
@@ -1682,6 +1777,15 @@
     padding: 2px 8px;
     font-size: 0.68rem;
   }
+
+  .freelance-viewport {
+    min-height: 220px;
+  }
+
+  .freelance-media {
+    max-width: 140px;
+    max-height: 140px;
+  }
 }
 
 /* ─── PREFERS-REDUCED-MOTION ACCESSIBILITY SAFETY ─── */
@@ -1695,8 +1799,10 @@
   .hero-secondary-col,
   .browser-mockup-frame,
   .compact-mockup-frame,
+  .bento-card-freelance,
   .featured-project-media,
   .secondary-project-media,
+  .freelance-media,
   .mockup-floating-badge {
     animation: none !important;
     transition: none !important;

@@ -4,6 +4,7 @@ import profilePic from './assets/Me.png'
 import mrsBakersImg from './assets/projects/mrs-bakers.jpg'
 import itbytesImg from './assets/projects/itbytes.png'
 import vawcareImg from './assets/projects/vawcare.png'
+import tripleJImg from './assets/projects/triple-j.svg'
 import {
   LinkedinOutlined,
   GithubOutlined,
@@ -74,6 +75,23 @@ const SECONDARY_PROJECTS = [
     image: vawcareImg,
   },
 ]
+
+const FREELANCE_PROJECT = {
+  id: 'triple-j',
+  title: 'Triple J Mini Mart',
+  category: 'Freelance / SaaS',
+  role: 'Freelance Full-Stack Engineer',
+  year: '2026',
+  metric: 'Multi-Branch Real-Time POS & Automated Inventory Sync',
+  summary:
+    'A commercial cloud-synchronized Point of Sale (POS) and inventory control platform engineered for a multi-branch retail mart network.',
+  longDescription:
+    'Engineered as a confidential freelance client solution for a multi-branch retail mart network. Implements a dual-station operational architecture: a high-throughput Cashier Counter POS featuring rapid barcode scanning (USB, Bluetooth, and camera-based), instant high-contrast thermal receipt generation, and flexible multi-payment methods (Cash with ₱ banknotes, GCash, Maya, Card), paired with an administrative Inventory Control Portal with PIN authorization for cross-branch sales monitoring, centralized pricing adjustments, inter-branch stock transfers, and shelf-tag barcode registration backed by a resilient cloud database with local fallback.',
+  tags: ['JavaScript (ES6+)', 'Node.js', 'REST API', 'Vercel', 'Cloud Database', 'POS System'],
+  link: 'https://inventory-djbs3uvs1-kevins-projects-2391977e.vercel.app/',
+  github: null,
+  image: tripleJImg,
+}
 
 const EXPERIENCE = [
   {
@@ -304,7 +322,7 @@ export default function App() {
                     <span className="stat-caption">Mos IT Infrastructure</span>
                   </div>
                   <div className="telemetry-stat-item">
-                    <span className="stat-number">03</span>
+                    <span className="stat-number">04</span>
                     <span className="stat-caption">Production Applications</span>
                   </div>
                   <div className="telemetry-stat-item">
@@ -539,6 +557,102 @@ export default function App() {
 
               <div className="card-tags-footer">
                 {SECONDARY_PROJECTS[1].tags.map(tag => (
+                  <span key={tag} className="system-tag-subtle">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          {/* Freelance Project: Full-Width 3-Column Panoramic Bento Card */}
+          <article
+            className="surface-card bento-card-freelance"
+            onClick={() => setActiveModalProject(FREELANCE_PROJECT)}
+            tabIndex={0}
+            role="button"
+            onKeyDown={e => e.key === 'Enter' && setActiveModalProject(FREELANCE_PROJECT)}
+            onMouseMove={handleCardMouseMove}
+          >
+            <div className="freelance-mockup-area">
+              <div className="browser-mockup-frame">
+                {/* macOS Style Traffic Lights & Sleek URL Address Pill */}
+                <div className="browser-chrome-bar">
+                  <div className="browser-traffic-lights" aria-hidden="true">
+                    <span className="traffic-dot dot-close" />
+                    <span className="traffic-dot dot-min" />
+                    <span className="traffic-dot dot-expand" />
+                  </div>
+
+                  <div className="browser-url-pill">
+                    <span className="url-lock-icon" aria-hidden="true">🔒</span>
+                    <span className="url-text">inventory.triplej.ph</span>
+                    <span className="url-status-badge">● CLOUD CONNECTED</span>
+                  </div>
+
+                  <div className="browser-meta-tags">
+                    <span className="system-tag-accent tag-freelance">Freelance</span>
+                    <span className="mono-meta-text">{FREELANCE_PROJECT.year}</span>
+                  </div>
+                </div>
+
+                {/* Viewport Stage with Centered SVG Badge & Floating Badges */}
+                <div className="browser-viewport-stage freelance-viewport">
+                  <div className="mockup-media-canvas">
+                    <img
+                      src={FREELANCE_PROJECT.image}
+                      alt={FREELANCE_PROJECT.title}
+                      className="featured-project-media freelance-media"
+                    />
+                  </div>
+
+                  {/* Floating Tactical Badges */}
+                  <div className="mockup-floating-badge badge-top-right">
+                    <span className="badge-beacon" />
+                    <span>Multi-Branch POS Active</span>
+                  </div>
+
+                  <div className="mockup-floating-badge badge-bottom-left">
+                    <span className="badge-icon">⚡</span>
+                    <span>Barcode & Thermal Sync</span>
+                  </div>
+
+                  <div className="mockup-floating-badge badge-bottom-right">
+                    <span className="badge-icon">🛡️</span>
+                    <span>PIN-Secured Admin Control</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="freelance-card-content">
+              <div className="freelance-client-badge">
+                <span className="pill-dot pill-dot-emerald" />
+                <span className="mono-label">VERIFIED FREELANCE CLIENT ENGAGEMENT</span>
+              </div>
+
+              <div className="featured-title-row">
+                <div>
+                  <span className="mono-role-label">{FREELANCE_PROJECT.role}</span>
+                  <h3 className="card-heading-lg">{FREELANCE_PROJECT.title}</h3>
+                </div>
+                <div className="action-circle-icon" title="View Project Specs">
+                  <ArrowRightOutlined />
+                </div>
+              </div>
+
+              <p className="card-body-text prose-readable">
+                {FREELANCE_PROJECT.summary}
+              </p>
+
+              {/* Bolded Key Metric Outcome */}
+              <div className="card-outcome-banner">
+                <span className="outcome-eyebrow">KEY OUTCOME:</span>
+                <strong className="outcome-bold-text">{FREELANCE_PROJECT.metric}</strong>
+              </div>
+
+              <div className="card-tags-footer">
+                {FREELANCE_PROJECT.tags.map(tag => (
                   <span key={tag} className="system-tag-subtle">
                     {tag}
                   </span>
