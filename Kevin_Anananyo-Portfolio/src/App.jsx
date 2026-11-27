@@ -1,7 +1,6 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import profilePic from './assets/Me.png'
-import avatarImg from './assets/avatar.jpg'
 import mrsBakersImg from './assets/projects/mrs-bakers.jpg'
 import itbytesImg from './assets/projects/itbytes.png'
 import vawcareImg from './assets/projects/vawcare.png'
@@ -15,161 +14,104 @@ import {
   CheckOutlined,
   CopyOutlined,
   GlobalOutlined,
-  CalendarOutlined,
-  RocketOutlined,
-  CodeOutlined,
-  SafetyCertificateOutlined,
-  CompassOutlined,
-  ClockCircleOutlined,
 } from '@ant-design/icons'
 
 /* ─── Static Data ─── */
-const NAV_LINKS = ['Home', 'About', 'Projects', 'Skills', 'Experience', 'Contact']
-
-const TECH_MARQUEE = [
-  'React 19',
-  'Node.js',
-  'JavaScript ES6+',
-  'Express.js',
-  'Vite',
-  'MongoDB',
-  'MySQL',
-  'Google Workspace Admin',
-  'Odoo ERP',
-  'Tailwind CSS',
-  'REST APIs',
-  'Linux Ubuntu',
-  'Git & GitHub',
-  'Progressive Web Apps',
-  'Postman',
-  'Mockoon',
+const NAV_LINKS = [
+  { label: 'Work', href: '#work' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
 ]
 
-const TECH_STACK = {
-  Frontend: [
-    { name: 'JavaScript', level: 90, tag: 'Core' },
-    { name: 'React 19', level: 88, tag: 'Framework' },
-    { name: 'HTML5 & Semantic UI', level: 95, tag: 'Standard' },
-    { name: 'Modern CSS & Flex/Grid', level: 90, tag: 'Styling' },
-    { name: 'JSX & Component Design', level: 88, tag: 'Architecture' },
-    { name: 'Vite', level: 80, tag: 'Build Tool' },
-    { name: 'Tailwind CSS', level: 80, tag: 'Utility' },
-    { name: 'Material UI', level: 75, tag: 'Design System' },
-  ],
-  Backend: [
-    { name: 'Node.js', level: 85, tag: 'Runtime' },
-    { name: 'Express.js', level: 82, tag: 'API Framework' },
-    { name: 'REST APIs & Webhooks', level: 88, tag: 'Architecture' },
-    { name: 'Python', level: 78, tag: 'General' },
-    { name: 'Java', level: 75, tag: 'OOP' },
-    { name: 'C# & .NET', level: 72, tag: 'Enterprise' },
-  ],
-  Databases: [
-    { name: 'MongoDB', level: 80, tag: 'NoSQL' },
-    { name: 'MySQL', level: 85, tag: 'Relational' },
-    { name: 'MariaDB', level: 78, tag: 'SQL' },
-    { name: 'Firebase Firestore', level: 75, tag: 'Realtime' },
-  ],
-  'DevOps / Systems': [
-    { name: 'Google Workspace Admin', level: 88, tag: 'Enterprise' },
-    { name: 'Odoo ERP Administration', level: 85, tag: 'ERP' },
-    { name: 'Linux Ubuntu & Bash', level: 70, tag: 'OS' },
-    { name: 'Git & Version Control', level: 90, tag: 'Workflow' },
-    { name: 'Azure Cloud Fundamentals', level: 65, tag: 'Cloud' },
-    { name: 'RabbitMQ', level: 60, tag: 'Messaging' },
-  ],
-  Tools: [
-    { name: 'VS Code', level: 95, tag: 'Primary IDE' },
-    { name: 'Postman', level: 90, tag: 'API Testing' },
-    { name: 'Mockoon', level: 88, tag: 'Mock Server' },
-    { name: 'Jira & Agile Workflows', level: 85, tag: 'Management' },
-    { name: 'Visual Studio & Android Studio', level: 75, tag: 'IDE' },
-  ],
+const FEATURED_PROJECT = {
+  id: 'mrs-bakers',
+  title: 'Mrs. Bakers',
+  category: 'Web App',
+  role: 'Full-Stack Developer',
+  year: '2026',
+  metric: 'Full Online Ordering & Inventory Admin Engine',
+  summary:
+    'A full-featured restaurant web application built for Mrs. Bakers Restaurant and Pastry Shop. Features real-time menu management, customer ordering, automated reservations, and an administrative inventory control dashboard.',
+  longDescription:
+    'A comprehensive commercial restaurant platform engineered with React, Node.js, Express, and MongoDB. Solved order fragmentation by centralizing patron orders and automated table reservations into an administrative dashboard equipped with real-time inventory tracking, decreasing order handling overhead and eliminating double-booking incidents.',
+  tags: ['React', 'Node.js', 'Express', 'MongoDB', 'REST API'],
+  link: 'https://github.com/KKAnanayo/SofEng-Final-Project',
+  github: 'https://github.com/KKAnanayo/SofEng-Final-Project',
+  image: mrsBakersImg,
 }
 
-const PROJECTS = [
-  {
-    id: 'mrs-bakers',
-    title: 'Mrs. Bakers',
-    category: 'Web App',
-    year: '2026',
-    role: 'Full-Stack Developer',
-    description: 'A comprehensive web application engineered for Mrs. Bakers Restaurant and Pastry Shop.',
-    longDescription:
-      'A full-featured restaurant web application built for Mrs. Bakers Restaurant and Pastry Shop. Features dynamic online menu browsing, seamless customer ordering, automated reservation handling, and a protected administrative dashboard for managing real-time inventory and incoming orders.',
-    tags: ['React', 'Node.js', 'MongoDB', 'Express', 'REST API'],
-    link: 'https://github.com/KKAnanayo/SofEng-Final-Project',
-    github: 'https://github.com/KKAnanayo/SofEng-Final-Project',
-    metrics: 'Online ordering · Inventory Admin · Reservations',
-    color: 'from-amber-500/20 to-purple-600/20',
-    image: mrsBakersImg,
-  },
+const SECONDARY_PROJECTS = [
   {
     id: 'itbytes',
     title: 'ITBYTES',
     category: 'E-Commerce',
-    year: '2026',
     role: 'Full-Stack Developer',
-    description: 'Full-scale e-commerce web platform for ITBytes computer and CCTV security systems.',
+    year: '2026',
+    metric: 'Production E-Commerce with Dynamic Catalog & Cart',
+    summary:
+      'Commercial e-commerce platform for ITBytes enterprise computers, hardware, and commercial CCTV surveillance systems.',
     longDescription:
-      'A robust commercial e-commerce solution engineered for ITBytes, catering to commercial hardware, enterprise computing gear, and CCTV security installations. Includes real-time catalog filtering, dynamic shopping cart, authenticated customer portal, and comprehensive inventory management.',
-    tags: ['PHP', 'MySQL', 'JavaScript', 'HTML/CSS', 'Responsive'],
+      'A full-featured e-commerce solution engineered for commercial computing and surveillance systems. Includes categorized hardware catalog filtering, authenticated user cart and checkout flows, and structured administrative inventory management.',
+    tags: ['PHP', 'MySQL', 'JavaScript', 'HTML5/CSS3'],
     link: 'https://itbytes.dreos.qzz.io/',
     github: null,
-    metrics: 'Live Production · Cart & Checkout · Catalog Filter',
-    color: 'from-cyan-500/20 to-blue-600/20',
     image: itbytesImg,
   },
   {
     id: 'vawcare',
     title: 'VAWCARE',
     category: 'PWA',
-    year: '2026',
     role: 'Frontend / PWA Engineer',
-    description: 'Progressive Web Application empowering community barangay-level VAWC protection.',
+    year: '2026',
+    metric: 'Offline-First Emergency Reporting & Case Tracking',
+    summary:
+      'Progressive Web Application empowering community barangay-level VAWC incident prevention, documentation, and response.',
     longDescription:
-      'A high-reliability Progressive Web Application (PWA) designed specifically to support local barangay-level efforts in preventing, documenting, and responding to Violence Against Women and Children (VAWC) incidents. Built with offline capability, encrypted reporting, real-time alert dispatch, and community support directories.',
+      'A high-reliability Progressive Web Application (PWA) designed to support local barangay-level efforts in preventing, documenting, and responding to Violence Against Women and Children (VAWC) cases. Built with service-worker offline caching, encrypted incident reporting, and directory access.',
     tags: ['React', 'Firebase', 'PWA', 'Vite', 'Service Worker'],
     link: 'https://vawcare-app.vercel.app/',
     github: null,
-    metrics: 'Offline Support · Realtime Alerts · Case Tracking',
-    color: 'from-emerald-500/20 to-indigo-600/20',
     image: vawcareImg,
   },
 ]
 
 const EXPERIENCE = [
   {
-    period: 'June 2026 – September 2026',
-    duration: '4 Months',
-    badge: 'Contract of Service',
-    title: 'COS IT Staff',
+    period: '06.2026 – 09.2026',
+    role: 'COS IT Staff',
     company: "Saint Mary's University",
-    location: 'Bayombong, Nueva Vizcaya (Region II), PH',
+    location: 'Bayombong, Nueva Vizcaya, PH',
     description:
-      "Appointed as Contract of Service (COS) IT Staff at Saint Mary's University following a high-performing practicum. Spearheaded institutional Google Workspace administration (corporate email domain, user provisioning, SSO authentication), Odoo ERP administration, and operated digital ID production with smart student credential encoding. Provided tier-1 and tier-2 helpdesk support for faculty and student portal systems.",
-    highlights: [
-      'Google Workspace Admin & Domain Provisioning',
-      'Odoo ERP Institutional Operations',
-      'Digital Student ID Card Encoding Systems',
-      'Tier-1 & Tier-2 End-User Technical Helpdesk',
-    ],
+      "Administered institutional Google Workspace accounts (domain user provisioning, corporate email administration, and SSO access), Odoo ERP administration, and operated digital student credential encoding systems with tier-1 & tier-2 helpdesk operations.",
+    tags: ['Google Workspace Admin', 'Odoo ERP Admin', 'Digital ID Production', 'Helpdesk Support'],
   },
   {
-    period: 'March 2026 – June 2026',
-    duration: '4 Months',
-    badge: 'Practicum / OJT',
-    title: 'IT Practicum Trainee (OJT)',
+    period: '03.2026 – 06.2026',
+    role: 'IT Practicum Trainee (OJT)',
     company: "Saint Mary's University",
-    location: 'Bayombong, Nueva Vizcaya (Region II), PH',
+    location: 'Bayombong, Nueva Vizcaya, PH',
     description:
-      'Completed an intensive 4-month technical practicum focused on mission-critical IT infrastructure across campus facilities. Gained end-to-end expertise in structured fiber optic splicing, Cat6 structured cabling, CCTV network design and setup, high-density enterprise wireless deployment, and on-site hardware troubleshooting.',
-    highlights: [
-      'Fiber Optic Splicing & Structured Cabling',
-      'Campus-wide CCTV Security Network Setup',
-      'Enterprise Wireless Access Point Deployment',
-      'Hardware Diagnostics & Hardware Troubleshooting',
-    ],
+      'Completed intensive technical practicum across university infrastructure: structured cabling, fiber optic fusion splicing, CCTV network deployment, campus wireless networking, and direct hardware support.',
+    tags: ['Structured Cabling', 'Fiber Optic Splicing', 'CCTV Deployment', 'Hardware Diagnostics'],
+  },
+]
+
+const TECH_MATRIX = [
+  {
+    category: 'Frontend',
+    skills: ['JavaScript (ES6+)', 'React 19', 'JSX', 'HTML5 / Semantic UI', 'CSS3 / Grid / Flexbox', 'Vite', 'Tailwind CSS'],
+  },
+  {
+    category: 'Backend & APIs',
+    skills: ['Node.js', 'Express.js', 'RESTful APIs', 'Python', 'Java', 'C# / .NET'],
+  },
+  {
+    category: 'Databases & Cloud',
+    skills: ['MongoDB', 'MySQL', 'MariaDB', 'Firebase Firestore', 'Linux (Ubuntu)', 'Git / GitHub'],
+  },
+  {
+    category: 'Systems & Testing',
+    skills: ['Google Admin Console', 'Odoo ERP Admin', 'Postman', 'Mockoon (API Mock Testing)', 'VS Code'],
   },
 ]
 
@@ -177,682 +119,554 @@ const SOCIAL_LINKS = [
   { name: 'LinkedIn', url: 'https://linkedin.com', icon: <LinkedinOutlined /> },
   { name: 'GitHub', url: 'https://github.com/KKAnanayo', icon: <GithubOutlined /> },
   { name: 'Instagram', url: 'https://instagram.com', icon: <InstagramOutlined /> },
-  { name: 'Email', url: 'mailto:ananayokevinklein@gmail.com', icon: <MailOutlined /> },
 ]
 
-const HERO_ROLES = [
-  'Full-Stack Developer',
-  'Software Engineer',
-  'IT Infrastructure Specialist',
-  'React & Node.js Builder',
-]
-
-/* ─── Main Component ─── */
 export default function App() {
-  const [activeNav, setActiveNav] = useState('Home')
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [activeSkillCategory, setActiveSkillCategory] = useState('Frontend')
-  const [activeProjectFilter, setActiveProjectFilter] = useState('All')
-  const [activeModalProject, setActiveModalProject] = useState(null)
-  const [roleIndex, setRoleIndex] = useState(0)
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const [activeModalProject, setActiveModalProject] = useState(null)
   const [currentTime, setCurrentTime] = useState('')
 
-  /* Cycling headline roles */
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRoleIndex(prev => (prev + 1) % HERO_ROLES.length)
-    }, 2800)
-    return () => clearInterval(timer)
-  }, [])
-
-  /* Philippines Digital Clock (GMT+8) */
+  /* Philippine Time Clock (PHT / UTC+8) */
   useEffect(() => {
     const updateTime = () => {
       const now = new Date()
-      const options = {
+      const timeStr = new Intl.DateTimeFormat('en-US', {
         timeZone: 'Asia/Manila',
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
         hour12: true,
-      }
-      setCurrentTime(new Intl.DateTimeFormat('en-US', options).format(now))
+      }).format(now)
+      setCurrentTime(timeStr)
     }
     updateTime()
     const timer = setInterval(updateTime, 1000)
     return () => clearInterval(timer)
   }, [])
 
-  /* High-Performance Spotlight Mouse Tracking (zero React re-renders & rAF-throttled) */
+  /* Lock body scroll when modal is active */
   useEffect(() => {
-    let ticking = false
-    const handleMouseMove = e => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const card = e.target.closest('.bento-spotlight')
-          if (card) {
-            const rect = card.getBoundingClientRect()
-            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`)
-            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`)
-          }
-          ticking = false
-        })
-        ticking = true
-      }
-    }
-    window.addEventListener('mousemove', handleMouseMove, { passive: true })
-    return () => window.removeEventListener('mousemove', handleMouseMove)
-  }, [])
+    document.body.style.overflow = activeModalProject ? 'hidden' : ''
+  }, [activeModalProject])
 
-  /* Scroll Observer for Active Nav */
-  useEffect(() => {
-    const sections = document.querySelectorAll('section[id]')
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id
-            setActiveNav(id.charAt(0).toUpperCase() + id.slice(1))
-          }
-        })
-      },
-      { threshold: 0.35 }
-    )
-    sections.forEach(s => observer.observe(s))
-    return () => observer.disconnect()
-  }, [])
-
-  /* Butter-Smooth Scroll Reveal Observer */
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible')
-            observer.unobserve(e.target)
-          }
-        })
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    )
-    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-
-  /* Lock body scroll when modal or mobile menu is active */
-  useEffect(() => {
-    document.body.style.overflow = activeModalProject || menuOpen ? 'hidden' : ''
-  }, [activeModalProject, menuOpen])
-
-  const scrollTo = id => {
-    const el = document.getElementById(id.toLowerCase())
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
-    }
-    setMenuOpen(false)
-  }
-
-  const copyEmailToClipboard = () => {
+  const copyEmail = () => {
     navigator.clipboard.writeText('ananayokevinklein@gmail.com')
     setCopiedEmail(true)
     setTimeout(() => setCopiedEmail(false), 2400)
   }
 
-  const filteredProjects =
-    activeProjectFilter === 'All'
-      ? PROJECTS
-      : PROJECTS.filter(p => p.category === activeProjectFilter)
+  const scrollTo = id => {
+    const el = document.getElementById(id.replace('#', ''))
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
+  /* GPU-Accelerated Mouse-Tracking Radial Spotlight */
+  const handleCardMouseMove = e => {
+    const card = e.currentTarget
+    const rect = card.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    card.style.setProperty('--mouse-x', `${x}px`)
+    card.style.setProperty('--mouse-y', `${y}px`)
+  }
 
   return (
-    <div className="portfolio-app">
-      {/* ── Ambient Radial Background Lights ── */}
-      <div className="ambient-background" aria-hidden="true">
-        <div className="ambient-light light-1" />
-        <div className="ambient-light light-2" />
-        <div className="ambient-light light-3" />
-        <div className="ambient-noise-grid" />
+    <div className="system-ui-root">
+      {/* ────────────── AMBIENT LIGHTING & CANVAS DEPTH ────────────── */}
+      <div className="ambient-lighting-canvas" aria-hidden="true">
+        <div className="ambient-spotlight-top" />
+        <div className="ambient-dot-grid" />
+        <div className="ambient-noise-film" />
       </div>
 
-      {/* ────────────── FLOATING CAPSULE NAVBAR ────────────── */}
-      <header className="navbar-container">
-        <nav className="floating-navbar" role="navigation" aria-label="Main Navigation">
-          {/* Brandmark */}
-          <div
-            className="brand-pill"
-            onClick={() => scrollTo('home')}
-            role="button"
-            tabIndex={0}
-            onKeyDown={e => e.key === 'Enter' && scrollTo('home')}
-          >
-            <div className="brand-avatar-box">
-              <img src={avatarImg} alt="Kevin Ananayo" className="brand-avatar" />
-              <span className="live-status-dot" title="Available for hire" />
-            </div>
-            <div className="brand-label">
-              <span className="brand-name">Kevin</span>
-              <span className="brand-dot">.</span>
-              <span className="brand-dev">dev</span>
-            </div>
-          </div>
+      {/* ────────────── TOAST NOTIFICATION ────────────── */}
+      <div className={`system-toast ${copiedEmail ? 'toast-visible' : ''}`} role="status" aria-live="polite">
+        <CheckOutlined className="toast-check" />
+        <span>Email copied to clipboard: <strong>ananayokevinklein@gmail.com</strong></span>
+      </div>
 
-          {/* Desktop Nav Links */}
-          <ul className="desktop-nav-links" role="menubar">
+      {/* ────────────── STICKY GLASSMORPHIC TOP BAR ────────────── */}
+      <header className="system-topbar">
+        <div className="topbar-inner">
+          {/* Left: Monogram */}
+          <a href="#hero" onClick={e => { e.preventDefault(); scrollTo('hero') }} className="topbar-monogram" aria-label="Kevin Ananayo — Home">
+            <span className="monogram-badge">KA</span>
+            <span className="monogram-name">Kevin Ananayo</span>
+          </a>
+
+          {/* Center: 3 Anchor Links */}
+          <nav className="topbar-nav" role="navigation" aria-label="Main Navigation">
             {NAV_LINKS.map(item => (
-              <li key={item} role="none">
-                <button
-                  className={`nav-capsule-link ${activeNav === item ? 'is-active' : ''}`}
-                  onClick={() => scrollTo(item)}
-                  role="menuitem"
-                >
-                  {item}
-                  {activeNav === item && <span className="nav-active-pill" />}
-                </button>
-              </li>
-            ))}
-          </ul>
-
-          {/* Right Action: Let's Talk Magnetic CTA */}
-          <div className="nav-action-wrapper">
-            <button
-              className="btn-talk"
-              onClick={() => scrollTo('contact')}
-              aria-label="Contact Kevin"
-            >
-              <span>Let's Talk</span>
-              <ArrowRightOutlined className="btn-talk-arrow" />
-            </button>
-
-            {/* Hamburger Button */}
-            <button
-              className={`hamburger-btn ${menuOpen ? 'is-open' : ''}`}
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle navigation drawer"
-            >
-              <span />
-              <span />
-            </button>
-          </div>
-        </nav>
-
-        {/* Mobile Slide-down Drawer */}
-        <div className={`mobile-nav-drawer ${menuOpen ? 'is-open' : ''}`}>
-          <div className="mobile-drawer-header">
-            <div className="brand-pill" onClick={() => scrollTo('home')}>
-              <img src={avatarImg} alt="Kevin" className="brand-avatar-sm" />
-              <span className="brand-name">Kevin.dev</span>
-            </div>
-            <button className="mobile-close-btn" onClick={() => setMenuOpen(false)}>
-              <CloseOutlined />
-            </button>
-          </div>
-          <div className="mobile-nav-list">
-            {NAV_LINKS.map((link, idx) => (
-              <button
-                key={link}
-                className={`mobile-nav-item ${activeNav === link ? 'is-active' : ''}`}
-                onClick={() => scrollTo(link)}
-                style={{ animationDelay: `${idx * 0.05}s` }}
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={e => {
+                  e.preventDefault()
+                  scrollTo(item.href)
+                }}
+                className="topbar-link"
               >
-                <span>{link}</span>
-                <ArrowRightOutlined className="mobile-item-arrow" />
-              </button>
+                {item.label}
+              </a>
             ))}
-          </div>
-          <div className="mobile-drawer-footer">
-            <button className="btn-full-primary" onClick={() => scrollTo('contact')}>
-              Let's Build Something Together ↗
+          </nav>
+
+          {/* Right: One-Click Copy Email Button */}
+          <div className="topbar-actions">
+            <button
+              onClick={copyEmail}
+              className="btn-copy-email"
+              title="Copy ananayokevinklein@gmail.com"
+              aria-label="Copy Email Address"
+            >
+              {copiedEmail ? <CheckOutlined className="text-emerald" /> : <CopyOutlined />}
+              <span>{copiedEmail ? 'Copied' : 'Copy Email'}</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* ────────────── HERO SECTION (PLAINTHING MOTION STYLE) ────────────── */}
-      <section id="home" className="hero-section">
-        <div className="hero-container">
-          {/* Top Availability Capsule */}
-          <div className="hero-badge-row reveal-on-scroll">
-            <div className="availability-capsule">
-              <span className="beacon-dot" />
-              <span className="capsule-text">Available for Opportunities & Projects</span>
+      {/* ────────────── HERO SECTION (ASYMMETRIC SPLIT LAYOUT) ────────────── */}
+      <section id="hero" className="system-section hero-section">
+        <div className="hero-split-grid">
+          {/* Left Column: Punchy Value Proposition & CTA */}
+          <div className="hero-primary-col">
+            <div className="status-pill-inline">
+              <span className="status-beacon" />
+              <span className="status-label">Available for full-time & contract roles</span>
             </div>
-            <div className="location-capsule">
-              <CompassOutlined className="capsule-icon" />
-              <span>Nueva Vizcaya, PH</span>
-            </div>
-          </div>
 
-          {/* Bold Editorial Headline */}
-          <div className="hero-headline-block reveal-on-scroll">
-            <h1 className="hero-main-title">
-              Crafting digital products with{' '}
-              <span className="highlight-text-gradient">fluid precision</span>
-              <br className="hero-br" />
-              & scalable architecture.
+            {/* Value Proposition: Under 12 Words with High-Craft Text Sheens */}
+            <h1 className="hero-headline">
+              Engineering <span className="text-sheen-white">resilient web applications</span> and{' '}
+              <span className="text-sheen-cyan">enterprise IT infrastructure</span>.
             </h1>
 
-            {/* Dynamic Role Badge */}
-            <div className="role-cycler-container">
-              <span className="role-prefix">Specialized in</span>
-              <div className="role-capsule-flipper" key={roleIndex}>
-                <span className="role-flipper-text">{HERO_ROLES[roleIndex]}</span>
-              </div>
-            </div>
-
-            <p className="hero-description">
-              Hello, I'm <strong className="text-white">Kevin Klein Ananayo</strong>. A results-driven{' '}
-              <span className="text-highlight">Full-Stack Developer</span> and{' '}
-              <span className="text-highlight">IT Infrastructure Specialist</span> combining modern web
-              technologies (React 19, Node.js, Vite) with 8 months of institutional IT administration and network infrastructure operations.
+            <p className="hero-body-text prose-readable">
+              Full-Stack Developer and IT Systems Specialist in Nueva Vizcaya, Philippines. Combining 8 months of institutional IT operations at Saint Mary's University with production-focused React 19, Node.js, and cloud application engineering.
             </p>
 
-            {/* Hero CTA Cluster */}
-            <div className="hero-actions-cluster">
-              <button className="hero-btn-primary" onClick={() => scrollTo('projects')}>
-                <span>View Selected Works</span>
-                <ArrowRightOutlined className="action-arrow" />
-              </button>
-
-              <button className="hero-btn-secondary" onClick={copyEmailToClipboard}>
-                {copiedEmail ? <CheckOutlined className="text-emerald" /> : <CopyOutlined />}
-                <span>{copiedEmail ? 'Email Copied!' : 'Copy Email'}</span>
-              </button>
-
-              <a
-                href="https://calendly.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-btn-ghost"
+            <div className="hero-cta-cluster">
+              <button
+                onClick={() => scrollTo('work')}
+                className="btn-system-primary btn-shimmer-sweep"
               >
-                <CalendarOutlined />
-                <span>Schedule a Call</span>
-              </a>
+                <span>View Selected Work</span>
+                <ArrowRightOutlined className="btn-icon-arrow" />
+              </button>
+
+              <button
+                onClick={() => scrollTo('contact')}
+                className="btn-system-secondary"
+              >
+                <span>Get in Touch</span>
+              </button>
             </div>
           </div>
 
-          {/* Plainthing Style Hero Interactive Showcase Card */}
-          <div className="hero-showcase-wrapper reveal-on-scroll">
-            <div className="hero-bento-card bento-spotlight">
-              <div className="showcase-card-inner">
-                {/* Visual Media Showcase */}
-                <div className="showcase-media-box">
-                  <div className="showcase-glow-ring" />
+          {/* Right Column: Live Status & System Telemetry Preview */}
+          <div className="hero-secondary-col">
+            <div className="surface-card telemetry-card" onMouseMove={handleCardMouseMove}>
+              <div className="telemetry-header">
+                <div className="telemetry-meta">
+                  <span className="mono-label">SYSTEM_STATUS</span>
+                  <div className="telemetry-status-row">
+                    <span className="status-dot-active" />
+                    <span className="telemetry-state-text">Operational · GMT+8</span>
+                  </div>
+                </div>
+                <div className="telemetry-clock">
+                  <span className="clock-digits">{currentTime || '08:00:00 PM'}</span>
+                </div>
+              </div>
+
+              <div className="telemetry-divider" />
+
+              <div className="telemetry-body">
+                <div className="telemetry-profile-row">
                   <img
                     src={profilePic}
-                    alt="Kevin Klein Ananayo — Professional Portrait"
-                    className="showcase-avatar-img"
+                    alt="Kevin Klein Ananayo"
+                    className="telemetry-avatar-img"
                   />
-                </div>
-
-                {/* Floating Interactive Micro Badges */}
-                <div className="floating-badge badge-top-left">
-                  <span className="badge-emoji">⚡</span>
-                  <div>
-                    <div className="badge-title">8+ Months</div>
-                    <div className="badge-subtitle">IT Infrastructure</div>
+                  <div className="telemetry-profile-info">
+                    <h2 className="telemetry-name">Kevin Klein Ananayo</h2>
+                    <span className="mono-subtext">Full-Stack Engineer · COS IT Staff</span>
+                    <span className="telemetry-location">📍 Bayombong, Nueva Vizcaya, PH</span>
                   </div>
                 </div>
 
-                <div className="floating-badge badge-top-right">
-                  <span className="badge-emoji">🎓</span>
-                  <div>
-                    <div className="badge-title">Saint Mary's</div>
-                    <div className="badge-subtitle">COS IT Staff</div>
+                <div className="telemetry-stats-grid">
+                  <div className="telemetry-stat-item">
+                    <span className="stat-number">08</span>
+                    <span className="stat-caption">Mos IT Infrastructure</span>
                   </div>
-                </div>
-
-                <div className="floating-badge badge-bottom-left">
-                  <span className="badge-emoji">💻</span>
-                  <div>
-                    <div className="badge-title">React 19 & Node</div>
-                    <div className="badge-subtitle">Full-Stack Architecture</div>
+                  <div className="telemetry-stat-item">
+                    <span className="stat-number">03</span>
+                    <span className="stat-caption">Production Applications</span>
+                  </div>
+                  <div className="telemetry-stat-item">
+                    <span className="stat-number">25+</span>
+                    <span className="stat-caption">Verified Technologies</span>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Infinite Tech Marquee Strip */}
-        <div className="tech-marquee-wrapper" aria-hidden="true">
-          <div className="tech-marquee-track">
-            {TECH_MARQUEE.concat(TECH_MARQUEE).map((tech, idx) => (
-              <span key={idx} className="marquee-item">
-                <span className="marquee-dot">✦</span>
-                {tech}
-              </span>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* ────────────── BENTO ABOUT & IDENTITY SECTION ────────────── */}
-      <section id="about" className="section-container">
-        <div className="section-header reveal-on-scroll">
-          <span className="section-label">Identity & Story</span>
-          <h2 className="section-title">
-            The intersection of <span className="highlight-text-gradient">software</span> & enterprise infrastructure.
-          </h2>
+      {/* ────────────── BENTO GRID SHOWCASE (3-COLUMN LAYOUT) ────────────── */}
+      <section id="work" className="system-section">
+        <div className="section-header-block">
+          <span className="section-eyebrow">PORTFOLIO SHOWCASE</span>
+          <h2 className="section-title">Selected Work</h2>
+          <p className="section-subtitle prose-readable">
+            Production web applications and progressive platforms designed for usability, scale, and operational clarity.
+          </p>
         </div>
 
-        {/* Bento Grid */}
-        <div className="bento-grid">
-          {/* Card 1: Main Story (2 Columns) */}
-          <div className="bento-card bento-story bento-spotlight reveal-on-scroll">
-            <div className="card-header-icon">
-              <RocketOutlined />
-            </div>
-            <h3 className="bento-card-title">Building Resilient, Scalable Solutions</h3>
-            <p className="bento-text">
-              I am a results-oriented developer experienced in both{' '}
-              <strong className="text-white">Rapid Application Development (RAD)</strong> and{' '}
-              <strong className="text-white">Agile</strong> workflows. My approach unites modern frontend
-              engineering with robust backend APIs, verified through strict testing standards using tools like{' '}
-              <strong className="text-white">Mockoon</strong> and <strong className="text-white">Postman</strong>.
-            </p>
-            <p className="bento-text">
-              What sets my journey apart is <strong className="text-white">8 months of hands-on IT operations</strong> at Saint Mary's University. From running Google Workspace institutional provisioning and Odoo ERP administration, to splicing fiber optics and deploying campus-wide CCTV security networks—I understand technology from both the code and the physical infrastructure layers.
-            </p>
-            <div className="story-pill-tags">
-              <span className="story-tag">Full-Stack Web</span>
-              <span className="story-tag">Cloud & Systems</span>
-              <span className="story-tag">Institutional ERP</span>
-              <span className="story-tag">Network Operations</span>
-            </div>
-          </div>
+        {/* 3-Column Bento Grid */}
+        <div className="bento-system-grid">
+          {/* Top Project: 2x2 Feature Card with Interactive Browser Mockup */}
+          <article
+            className="surface-card bento-card-featured"
+            onClick={() => setActiveModalProject(FEATURED_PROJECT)}
+            tabIndex={0}
+            role="button"
+            onKeyDown={e => e.key === 'Enter' && setActiveModalProject(FEATURED_PROJECT)}
+            onMouseMove={handleCardMouseMove}
+          >
+            <div className="featured-banner-area">
+              <div className="browser-mockup-frame">
+                {/* macOS Style Traffic Lights & Sleek URL Address Pill */}
+                <div className="browser-chrome-bar">
+                  <div className="browser-traffic-lights" aria-hidden="true">
+                    <span className="traffic-dot dot-close" />
+                    <span className="traffic-dot dot-min" />
+                    <span className="traffic-dot dot-expand" />
+                  </div>
 
-          {/* Card 2: Interactive Location & Live Digital Clock */}
-          <div className="bento-card bento-time bento-spotlight reveal-on-scroll">
-            <div className="time-card-content">
-              <div className="time-header">
-                <CompassOutlined className="time-icon" />
-                <span className="time-zone-label">Based in Philippines (GMT+8)</span>
-              </div>
-              <div className="digital-clock-display">
-                <ClockCircleOutlined className="clock-pulse" />
-                <span className="clock-numbers">{currentTime || '12:00:00 PM'}</span>
-              </div>
-              <div className="time-footer-location">
-                <span className="location-flag">📍</span>
-                <span>Bayombong, Nueva Vizcaya</span>
+                  <div className="browser-url-pill">
+                    <span className="url-lock-icon" aria-hidden="true">🔒</span>
+                    <span className="url-text">mrsbakers.ph/ordering</span>
+                    <span className="url-status-badge">● LIVE</span>
+                  </div>
+
+                  <div className="browser-meta-tags">
+                    <span className="system-tag-accent">{FEATURED_PROJECT.category}</span>
+                    <span className="mono-meta-text">{FEATURED_PROJECT.year}</span>
+                  </div>
+                </div>
+
+                {/* Browser Viewport Stage with Real Media & Floating UI Telemetry Badges */}
+                <div className="browser-viewport-stage">
+                  <div className="mockup-media-canvas">
+                    <img
+                      src={FEATURED_PROJECT.image}
+                      alt={FEATURED_PROJECT.title}
+                      className="featured-project-media"
+                    />
+                  </div>
+
+                  {/* Floating Tactical UI Badges */}
+                  <div className="mockup-floating-badge badge-top-right">
+                    <span className="badge-beacon" />
+                    <span>Live Ordering Engine</span>
+                  </div>
+
+                  <div className="mockup-floating-badge badge-bottom-left">
+                    <span className="badge-icon">🛡️</span>
+                    <span>Inventory Sync Protected</span>
+                  </div>
+
+                  <div className="mockup-floating-badge badge-bottom-right">
+                    <span className="badge-icon">⚡</span>
+                    <span>Zero Double-Bookings</span>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Card 3: Key Stats */}
-          <div className="bento-card bento-stats bento-spotlight reveal-on-scroll">
-            <div className="stats-inner-grid">
-              <div className="stat-unit">
-                <div className="stat-large-num">8+</div>
-                <div className="stat-unit-label">Months Experience</div>
-              </div>
-              <div className="stat-unit">
-                <div className="stat-large-num">3+</div>
-                <div className="stat-unit-label">Shipped Projects</div>
-              </div>
-              <div className="stat-unit">
-                <div className="stat-large-num">25+</div>
-                <div className="stat-unit-label">Tools & Frameworks</div>
-              </div>
-              <div className="stat-unit">
-                <div className="stat-large-num">100%</div>
-                <div className="stat-unit-label">Adaptability & Drive</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Card 4: Core Capabilities */}
-          <div className="bento-card bento-disciplines bento-spotlight reveal-on-scroll">
-            <h4 className="disciplines-header">What I Bring to Teams</h4>
-            <div className="disciplines-list">
-              <div className="discipline-item">
-                <CodeOutlined className="discipline-icon icon-indigo" />
+            <div className="featured-card-content">
+              <div className="featured-title-row">
                 <div>
-                  <div className="discipline-name">Web Engineering</div>
-                  <div className="discipline-desc">React 19, Node.js, Express, REST APIs, Vite</div>
+                  <span className="mono-role-label">{FEATURED_PROJECT.role}</span>
+                  <h3 className="card-heading-lg">{FEATURED_PROJECT.title}</h3>
+                </div>
+                <div className="action-circle-icon" title="View Project Specs">
+                  <ArrowRightOutlined />
                 </div>
               </div>
-              <div className="discipline-item">
-                <SafetyCertificateOutlined className="discipline-icon icon-cyan" />
-                <div>
-                  <div className="discipline-name">Systems Administration</div>
-                  <div className="discipline-desc">Google Workspace Admin, Odoo ERP, Digital Credentials</div>
-                </div>
-              </div>
-              <div className="discipline-item">
-                <CompassOutlined className="discipline-icon icon-teal" />
-                <div>
-                  <div className="discipline-name">IT Infrastructure</div>
-                  <div className="discipline-desc">Fiber Optics, CCTV Security, Linux, Structured Cabling</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ────────────── FEATURED PROJECTS (CASE STUDIES) ────────────── */}
-      <section id="projects" className="section-container">
-        <div className="section-header reveal-on-scroll">
-          <div className="projects-header-flex">
-            <div>
-              <span className="section-label">Selected Case Studies</span>
-              <h2 className="section-title">
-                Handcrafted <span className="highlight-text-gradient">products</span> & applications.
-              </h2>
-            </div>
+              <p className="card-body-text prose-readable">
+                {FEATURED_PROJECT.summary}
+              </p>
 
-            {/* Filter Pills */}
-            <div className="project-filter-pills" role="tablist">
-              {['All', 'Web App', 'E-Commerce', 'PWA'].map(cat => (
-                <button
-                  key={cat}
-                  className={`filter-pill ${activeProjectFilter === cat ? 'is-active' : ''}`}
-                  onClick={() => setActiveProjectFilter(cat)}
-                  role="tab"
-                  aria-selected={activeProjectFilter === cat}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Project Cards Grid */}
-        <div className="projects-grid">
-          {filteredProjects.map((project, idx) => (
-            <article
-              key={project.id}
-              className="project-bento-card bento-spotlight reveal-on-scroll"
-              style={{ animationDelay: `${idx * 0.1}s` }}
-              onClick={() => setActiveModalProject(project)}
-            >
-              {/* Top Banner / Mockup Area */}
-              <div className="project-banner-box">
-                <div className="project-banner-media">
-                  <img
-                    src={project.image}
-                    alt={`${project.title} logo`}
-                    className="project-banner-img"
-                  />
-                </div>
-                <div className="project-category-badge">{project.category}</div>
-                <span className="project-year-badge">{project.year}</span>
+              {/* Bolded Key Metric Outcome */}
+              <div className="card-outcome-banner">
+                <span className="outcome-eyebrow">KEY OUTCOME:</span>
+                <strong className="outcome-bold-text">{FEATURED_PROJECT.metric}</strong>
               </div>
 
-              {/* Card Body */}
-              <div className="project-card-body">
-                <div className="project-title-row">
-                  <h3 className="project-card-heading">{project.title}</h3>
-                  <div className="project-link-arrow-box" title="View Details">
-                    <ArrowRightOutlined className="project-arrow-icon" />
-                  </div>
-                </div>
-
-                <p className="project-card-desc">{project.description}</p>
-
-                {/* Tech Tags */}
-                <div className="project-tech-pills">
-                  {project.tags.map(tag => (
-                    <span key={tag} className="tech-badge">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Bottom Metrics Bar */}
-                <div className="project-card-footer">
-                  <span className="project-metric-text">✦ {project.metrics}</span>
-                  <span className="project-explore-hint">Explore Case Study ↗</span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ────────────── SKILLS & TECH STACK ────────────── */}
-      <section id="skills" className="section-container">
-        <div className="section-header reveal-on-scroll">
-          <span className="section-label">Technical Matrix</span>
-          <h2 className="section-title">
-            Technologies, tools & <span className="highlight-text-gradient">stack</span>.
-          </h2>
-        </div>
-
-        <div className="skills-bento-layout">
-          {/* Category Tabs */}
-          <div className="skills-category-tabs reveal-on-scroll" role="tablist">
-            {Object.keys(TECH_STACK).map(cat => (
-              <button
-                key={cat}
-                className={`skills-tab-button ${activeSkillCategory === cat ? 'is-active' : ''}`}
-                onClick={() => setActiveSkillCategory(cat)}
-                role="tab"
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Skills Grid */}
-          <div className="skills-matrix-grid reveal-on-scroll">
-            {TECH_STACK[activeSkillCategory].map(skill => (
-              <div key={skill.name} className="skill-matrix-item bento-spotlight">
-                <div className="skill-info-row">
-                  <div>
-                    <span className="skill-title-name">{skill.name}</span>
-                    <span className="skill-discipline-tag">{skill.tag}</span>
-                  </div>
-                  <span className="skill-percentage">{skill.level}%</span>
-                </div>
-                <div className="skill-meter-track">
-                  <div
-                    className="skill-meter-fill"
-                    style={{ width: `${skill.level}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ────────────── WORK EXPERIENCE TIMELINE ────────────── */}
-      <section id="experience" className="section-container">
-        <div className="section-header reveal-on-scroll">
-          <span className="section-label">Professional Background</span>
-          <h2 className="section-title">
-            Proven track record in <span className="highlight-text-gradient">IT operations</span> & infrastructure.
-          </h2>
-        </div>
-
-        <div className="experience-timeline-container">
-          {EXPERIENCE.map((exp, idx) => (
-            <div key={idx} className="timeline-block reveal-on-scroll">
-              <div className="timeline-connector">
-                <div className="timeline-bullet-ring">
-                  <div className="timeline-bullet-center" />
-                </div>
-                {idx !== EXPERIENCE.length - 1 && <div className="timeline-stem" />}
-              </div>
-
-              <div className="timeline-card bento-spotlight">
-                <div className="timeline-top-meta">
-                  <span className="timeline-contract-pill">{exp.badge}</span>
-                  <span className="timeline-period-text">
-                    <CalendarOutlined className="mr-1" /> {exp.period} · {exp.duration}
+              <div className="card-tags-footer">
+                {FEATURED_PROJECT.tags.map(tag => (
+                  <span key={tag} className="system-tag-subtle">
+                    {tag}
                   </span>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          {/* Secondary Project 1: 1x1 Card with Compact Mockup Frame */}
+          <article
+            className="surface-card bento-card-secondary"
+            onClick={() => setActiveModalProject(SECONDARY_PROJECTS[0])}
+            tabIndex={0}
+            role="button"
+            onKeyDown={e => e.key === 'Enter' && setActiveModalProject(SECONDARY_PROJECTS[0])}
+            onMouseMove={handleCardMouseMove}
+          >
+            <div className="secondary-banner-area">
+              <div className="compact-mockup-frame">
+                <div className="compact-frame-header">
+                  <div className="compact-terminal-dots" aria-hidden="true">
+                    <span className="mini-dot dot-cyan" />
+                    <span className="compact-url-text">itbytes.ph/catalog</span>
+                  </div>
+                  <div className="compact-meta-badges">
+                    <span className="system-tag-accent">{SECONDARY_PROJECTS[0].category}</span>
+                    <span className="mono-meta-text">{SECONDARY_PROJECTS[0].year}</span>
+                  </div>
                 </div>
 
-                <h3 className="timeline-role-title">{exp.title}</h3>
-                <div className="timeline-company-row">
-                  <span className="company-name">🏢 {exp.company}</span>
-                  <span className="company-location">📍 {exp.location}</span>
+                <div className="compact-viewport-stage">
+                  <img
+                    src={SECONDARY_PROJECTS[0].image}
+                    alt={SECONDARY_PROJECTS[0].title}
+                    className="secondary-project-media"
+                  />
+                  <div className="compact-floating-pill">
+                    <span className="pill-dot pill-dot-cyan" />
+                    <span>Hardware Cart Engine</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="secondary-card-content">
+              <div className="secondary-title-row">
+                <div>
+                  <span className="mono-role-label">{SECONDARY_PROJECTS[0].role}</span>
+                  <h3 className="card-heading-md">{SECONDARY_PROJECTS[0].title}</h3>
+                </div>
+                <div className="action-circle-icon">
+                  <ArrowRightOutlined />
+                </div>
+              </div>
+
+              {/* Bolded Key Metric Outcome */}
+              <div className="card-outcome-banner">
+                <span className="outcome-eyebrow">KEY OUTCOME:</span>
+                <strong className="outcome-bold-text">{SECONDARY_PROJECTS[0].metric}</strong>
+              </div>
+
+              <div className="card-tags-footer">
+                {SECONDARY_PROJECTS[0].tags.map(tag => (
+                  <span key={tag} className="system-tag-subtle">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          {/* Secondary Project 2: 1x1 Card with Compact Mockup Frame */}
+          <article
+            className="surface-card bento-card-secondary"
+            onClick={() => setActiveModalProject(SECONDARY_PROJECTS[1])}
+            tabIndex={0}
+            role="button"
+            onKeyDown={e => e.key === 'Enter' && setActiveModalProject(SECONDARY_PROJECTS[1])}
+            onMouseMove={handleCardMouseMove}
+          >
+            <div className="secondary-banner-area">
+              <div className="compact-mockup-frame">
+                <div className="compact-frame-header">
+                  <div className="compact-terminal-dots" aria-hidden="true">
+                    <span className="mini-dot dot-emerald" />
+                    <span className="compact-url-text">vawcare-app.vercel.app</span>
+                  </div>
+                  <div className="compact-meta-badges">
+                    <span className="system-tag-accent">{SECONDARY_PROJECTS[1].category}</span>
+                    <span className="mono-meta-text">{SECONDARY_PROJECTS[1].year}</span>
+                  </div>
                 </div>
 
-                <p className="timeline-narrative">{exp.description}</p>
+                <div className="compact-viewport-stage">
+                  <img
+                    src={SECONDARY_PROJECTS[1].image}
+                    alt={SECONDARY_PROJECTS[1].title}
+                    className="secondary-project-media"
+                  />
+                  <div className="compact-floating-pill">
+                    <span className="pill-dot pill-dot-emerald" />
+                    <span>Offline PWA Caching</span>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-                <div className="timeline-highlights-list">
-                  {exp.highlights.map((item, hIdx) => (
-                    <div key={hIdx} className="highlight-chip">
-                      <CheckOutlined className="chip-check" />
-                      <span>{item}</span>
+            <div className="secondary-card-content">
+              <div className="secondary-title-row">
+                <div>
+                  <span className="mono-role-label">{SECONDARY_PROJECTS[1].role}</span>
+                  <h3 className="card-heading-md">{SECONDARY_PROJECTS[1].title}</h3>
+                </div>
+                <div className="action-circle-icon">
+                  <ArrowRightOutlined />
+                </div>
+              </div>
+
+              {/* Bolded Key Metric Outcome */}
+              <div className="card-outcome-banner">
+                <span className="outcome-eyebrow">KEY OUTCOME:</span>
+                <strong className="outcome-bold-text">{SECONDARY_PROJECTS[1].metric}</strong>
+              </div>
+
+              <div className="card-tags-footer">
+                {SECONDARY_PROJECTS[1].tags.map(tag => (
+                  <span key={tag} className="system-tag-subtle">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* ────────────── ABOUT & BACKGROUND SECTION ────────────── */}
+      <section id="about" className="system-section">
+        <div className="section-header-block">
+          <span className="section-eyebrow">BACKGROUND & METHODOLOGY</span>
+          <h2 className="section-title">Engineering Discipline</h2>
+        </div>
+
+        <div className="about-split-grid">
+          {/* Narrative & Career Milestones */}
+          <div className="about-narrative-col">
+            <div className="surface-card about-card" onMouseMove={handleCardMouseMove}>
+              <h3 className="card-heading-md">Systems-First Development</h3>
+              <p className="card-body-text prose-readable">
+                I approach software development with an engineering rigor forged by 8 months of institutional IT infrastructure and systems administration at Saint Mary's University.
+              </p>
+              <p className="card-body-text prose-readable">
+                Proficient across both <strong>Rapid Application Development (RAD)</strong> and <strong>Agile workflows</strong>, I build resilient full-stack applications with React 19, Node.js, and clean REST architectures—rigorously validated with Postman and Mockoon prior to production integration.
+              </p>
+
+              <div className="experience-list-container">
+                <h4 className="mono-section-heading">VERIFIED INSTITUTIONAL EXPERIENCE</h4>
+                <div className="experience-timeline">
+                  {EXPERIENCE.map((item, idx) => (
+                    <div key={idx} className="experience-entry">
+                      <div className="entry-header">
+                        <span className="mono-period">{item.period}</span>
+                        <span className="entry-role-title">{item.role}</span>
+                      </div>
+                      <div className="entry-company-location">
+                        <span>{item.company}</span>
+                        <span className="bullet-sep">·</span>
+                        <span>{item.location}</span>
+                      </div>
+                      <p className="entry-description prose-readable">{item.description}</p>
+                      <div className="entry-tags-row">
+                        {item.tags.map(t => (
+                          <span key={t} className="system-tag-subtle">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Technical Stack Matrix */}
+          <div className="about-matrix-col">
+            <div className="surface-card matrix-card" onMouseMove={handleCardMouseMove}>
+              <h3 className="card-heading-md">Technical Verification Matrix</h3>
+              <div className="matrix-groups-list">
+                {TECH_MATRIX.map(group => (
+                  <div key={group.category} className="matrix-group">
+                    <span className="mono-category-title">{group.category}</span>
+                    <div className="matrix-skills-wrap">
+                      {group.skills.map(skill => (
+                        <span key={skill} className="system-skill-chip">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ────────────── CONTACT & LET'S TALK BANNER ────────────── */}
-      <section id="contact" className="section-container">
-        <div className="contact-callout-card bento-spotlight reveal-on-scroll">
-          <div className="callout-content-wrapper">
-            <span className="callout-pill">Ready for Collaboration</span>
-            <h2 className="callout-main-headline">
-              Let's create something <span className="highlight-text-gradient">remarkable</span> together.
+      {/* ────────────── CONTACT & COLLABORATION SECTION ────────────── */}
+      <section id="contact" className="system-section">
+        <div className="surface-card contact-cta-card" onMouseMove={handleCardMouseMove}>
+          <div className="contact-card-inner">
+            <span className="mono-label">INITIATE COLLABORATION</span>
+            <h2 className="contact-headline">
+              Ready to engineer your next <span className="text-sheen-white">digital product</span>?
             </h2>
-            <p className="callout-subtext">
-              Whether you have an ambitious web project, need a reliable Full-Stack engineer, or wish to explore technical consulting—my inbox is always open.
+            <p className="contact-subtext prose-readable">
+              Currently open for full-stack engineering roles, technical contracting, and infrastructure consulting. Inquiries are answered within 24 hours.
             </p>
 
-            {/* Magnetic Email Copy Box */}
-            <div className="email-action-capsule">
-              <span className="email-label">ananayokevinklein@gmail.com</span>
-              <button
-                className="btn-copy-capsule"
-                onClick={copyEmailToClipboard}
-                title="Copy email to clipboard"
+            {/* Email Copy Card */}
+            <div className="contact-email-row">
+              <div className="email-display-capsule">
+                <span className="mono-email-text">ananayokevinklein@gmail.com</span>
+                <button
+                  onClick={copyEmail}
+                  className="btn-copy-action"
+                  title="Copy email address"
+                  aria-label="Copy Email"
+                >
+                  {copiedEmail ? <CheckOutlined className="text-emerald" /> : <CopyOutlined />}
+                  <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+
+              <a
+                href="mailto:ananayokevinklein@gmail.com"
+                className="btn-system-primary btn-shimmer-sweep"
               >
-                {copiedEmail ? (
-                  <>
-                    <CheckOutlined className="text-emerald" />
-                    <span>Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <CopyOutlined />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
+                <MailOutlined />
+                <span>Send Direct Email</span>
+              </a>
             </div>
 
-            {/* Social Link Badges */}
-            <div className="social-capsules-row">
+            {/* Social Links Dock */}
+            <div className="contact-social-dock">
               {SOCIAL_LINKS.map(s => (
                 <a
                   key={s.name}
                   href={s.url}
-                  target={s.url.startsWith('mailto') ? undefined : '_blank'}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="social-dock-pill"
+                  className="social-link-pill"
                 >
-                  <span className="social-dock-icon">{s.icon}</span>
+                  {s.icon}
                   <span>{s.name}</span>
                 </a>
               ))}
@@ -862,89 +676,94 @@ export default function App() {
       </section>
 
       {/* ────────────── FOOTER ────────────── */}
-      <footer className="footer-container">
-        <div className="footer-inner-content">
-          <div className="footer-left-brand">
-            <div className="brand-pill" onClick={() => scrollTo('home')}>
-              <img src={avatarImg} alt="Kevin Ananayo" className="brand-avatar-sm" />
-              <span className="brand-name">Kevin.dev</span>
-            </div>
-            <p className="footer-bio-note">
-              Designed & developed with precision. Blending software craft with enterprise IT operations.
-            </p>
+      <footer className="system-footer">
+        <div className="footer-inner-row">
+          <div className="footer-left">
+            <span className="footer-monogram">KA</span>
+            <span className="footer-credit">
+              Designed & Engineered by <strong>Kevin Klein Ananayo</strong>. Built with React 19 & Vite.
+            </span>
           </div>
 
-          <div className="footer-right-info">
-            <button className="footer-back-top" onClick={() => scrollTo('home')}>
+          <div className="footer-right">
+            <button
+              onClick={() => scrollTo('hero')}
+              className="footer-top-btn"
+              aria-label="Scroll to top"
+            >
               Back to Top ↑
             </button>
-            <p className="copyright-text">
-              © {new Date().getFullYear()} Kevin Klein Ananayo. All rights reserved.
-            </p>
+            <span className="mono-meta-text">© {new Date().getFullYear()} ALL RIGHTS RESERVED</span>
           </div>
         </div>
       </footer>
 
-      {/* ────────────── PROJECT CASE STUDY MODAL ────────────── */}
+      {/* ────────────── CASE STUDY DETAIL MODAL ────────────── */}
       {activeModalProject && (
         <div
-          className="modal-backdrop-blur"
+          className="modal-system-backdrop"
           role="dialog"
           aria-modal="true"
           onClick={() => setActiveModalProject(null)}
         >
-          <div className="modal-dialog-box bento-spotlight" onClick={e => e.stopPropagation()}>
+          <div className="surface-elevated modal-system-dialog" onClick={e => e.stopPropagation()}>
             <button
-              className="modal-close-trigger"
+              className="modal-close-icon"
               onClick={() => setActiveModalProject(null)}
-              aria-label="Close modal"
+              aria-label="Close project modal"
             >
               <CloseOutlined />
             </button>
 
-            <div className="modal-header-banner">
-              <div className="modal-image-avatar">
+            <div className="modal-header-row">
+              <div className="modal-thumb-box">
                 <img
                   src={activeModalProject.image}
-                  alt={`${activeModalProject.title} logo`}
-                  className="modal-banner-img"
+                  alt={activeModalProject.title}
+                  className="modal-thumb-img"
                 />
               </div>
-              <div>
-                <span className="modal-category-tag">{activeModalProject.category} · {activeModalProject.year}</span>
-                <h3 className="modal-project-title">{activeModalProject.title}</h3>
-                <div className="modal-role-meta">Role: {activeModalProject.role}</div>
+              <div className="modal-header-text">
+                <span className="mono-meta-text">{activeModalProject.category} · {activeModalProject.year}</span>
+                <h3 className="modal-heading-title">{activeModalProject.title}</h3>
+                <span className="mono-role-label">Role: {activeModalProject.role}</span>
               </div>
             </div>
 
-            <div className="modal-body-content">
-              <h4 className="modal-section-h4">Project Overview</h4>
-              <p className="modal-long-desc">{activeModalProject.longDescription}</p>
-
-              <h4 className="modal-section-h4">Core Features & Architecture</h4>
-              <div className="modal-metrics-card">
-                <span className="modal-metrics-highlight">{activeModalProject.metrics}</span>
+            <div className="modal-content-body">
+              <div className="modal-block">
+                <span className="mono-label">PROJECT_SUMMARY</span>
+                <p className="card-body-text prose-readable">{activeModalProject.longDescription}</p>
               </div>
 
-              <h4 className="modal-section-h4">Technologies Used</h4>
-              <div className="modal-tags-container">
-                {activeModalProject.tags.map(t => (
-                  <span key={t} className="modal-tech-tag">
-                    {t}
-                  </span>
-                ))}
+              <div className="modal-block">
+                <span className="mono-label">VERIFIED_METRIC_OUTCOME</span>
+                <div className="modal-metric-card">
+                  <strong className="outcome-bold-text">{activeModalProject.metric}</strong>
+                </div>
               </div>
 
-              <div className="modal-cta-actions">
+              <div className="modal-block">
+                <span className="mono-label">TECHNOLOGY_STACK</span>
+                <div className="card-tags-footer">
+                  {activeModalProject.tags.map(t => (
+                    <span key={t} className="system-tag-subtle">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="modal-actions-bar">
                 {activeModalProject.link && (
                   <a
                     href={activeModalProject.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="modal-btn-primary"
+                    className="btn-system-primary"
                   >
                     <GlobalOutlined />
-                    <span>Launch Live Demo</span>
+                    <span>Launch Application</span>
                   </a>
                 )}
                 {activeModalProject.github && (
@@ -952,10 +771,10 @@ export default function App() {
                     href={activeModalProject.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="modal-btn-secondary"
+                    className="btn-system-secondary"
                   >
                     <GithubOutlined />
-                    <span>View Source on GitHub</span>
+                    <span>Repository</span>
                   </a>
                 )}
               </div>
